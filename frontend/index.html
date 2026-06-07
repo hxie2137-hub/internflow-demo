@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InternFlow</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Internship Application Dashboard</p>
+          <h1>InternFlow</h1>
+        </div>
+        <div class="topbar-actions">
+          <input id="searchInput" type="search" placeholder="搜索公司、岗位或城市" />
+          <button id="aiButton" class="secondary-button">AI 匹配</button>
+          <button id="addButton" class="primary-button">新增投递</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="metrics" aria-label="数据总览">
+          <article>
+            <span>投递总数</span>
+            <strong id="totalCount">0</strong>
+          </article>
+          <article>
+            <span>面试中</span>
+            <strong id="interviewCount">0</strong>
+          </article>
+          <article>
+            <span>Offer</span>
+            <strong id="offerCount">0</strong>
+          </article>
+          <article>
+            <span>平均匹配分</span>
+            <strong id="averageScore">0</strong>
+          </article>
+        </section>
+
+        <section class="view-toolbar" aria-label="视图切换">
+          <div class="segmented-control">
+            <button id="boardViewButton" class="active" type="button">看板视图</button>
+            <button id="listViewButton" type="button">列表视图</button>
+          </div>
+          <select id="statusFilter" aria-label="按状态筛选">
+            <option value="全部">全部状态</option>
+            <option value="待投递">待投递</option>
+            <option value="已投递">已投递</option>
+            <option value="笔试">笔试</option>
+            <option value="面试">面试</option>
+            <option value="Offer">Offer</option>
+          </select>
+        </section>
+
+        <section class="workspace" id="boardView">
+          <aside class="side-panel">
+            <div class="panel-section">
+              <h2>今日提醒</h2>
+              <div id="todoList"></div>
+            </div>
+
+            <div class="panel-section">
+              <h2>渠道统计</h2>
+              <div id="channelStats"></div>
+            </div>
+          </aside>
+
+          <section class="board" id="board" aria-label="投递看板"></section>
+        </section>
+
+        <section class="table-panel hidden" id="listView" aria-label="投递列表">
+          <table>
+            <thead>
+              <tr>
+                <th>公司</th>
+                <th>岗位</th>
+                <th>城市</th>
+                <th>状态</th>
+                <th>渠道</th>
+                <th>截止日期</th>
+                <th>匹配分</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="jobTableBody"></tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="detailModal">
+      <section class="modal">
+        <button class="icon-button" id="closeDetail" aria-label="关闭">×</button>
+        <p class="eyebrow" id="detailCompany"></p>
+        <h2 id="detailTitle"></h2>
+        <div class="detail-grid">
+          <span>城市</span>
+          <b id="detailCity"></b>
+          <span>状态</span>
+          <b id="detailStatus"></b>
+          <span>截止日期</span>
+          <b id="detailDeadline"></b>
+          <span>渠道</span>
+          <b id="detailSource"></b>
+          <span>匹配分</span>
+          <b id="detailScore"></b>
+        </div>
+        <h3>JD 摘要</h3>
+        <p id="detailDescription"></p>
+        <h3>备注</h3>
+        <p id="detailNote"></p>
+        <div class="modal-actions">
+          <button id="prevStatusButton" class="ghost-button">退回上一步</button>
+          <button id="nextStatusButton" class="primary-button">进入下一阶段</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal-backdrop hidden" id="addModal">
+      <section class="modal">
+        <button class="icon-button" id="closeAdd" aria-label="关闭">×</button>
+        <p class="eyebrow">New Application</p>
+        <h2>新增投递</h2>
+        <form id="addForm" class="form-grid">
+          <label>
+            公司
+            <input id="companyInput" required placeholder="例如：网易" />
+          </label>
+          <label>
+            岗位
+            <input id="titleInput" required placeholder="例如：前端开发实习生" />
+          </label>
+          <label>
+            城市
+            <input id="cityInput" required placeholder="例如：杭州" />
+          </label>
+          <label>
+            状态
+            <select id="statusInput">
+              <option>待投递</option>
+              <option>已投递</option>
+              <option>笔试</option>
+              <option>面试</option>
+              <option>Offer</option>
+            </select>
+          </label>
+          <label>
+            截止日期
+            <input id="deadlineInput" required placeholder="例如：06-30" />
+          </label>
+          <label>
+            渠道
+            <input id="sourceInput" required placeholder="例如：官网" />
+          </label>
+          <label class="wide-field">
+            JD 摘要
+            <textarea id="descriptionInput" placeholder="写一句岗位要求"></textarea>
+          </label>
+          <label class="wide-field">
+            备注
+            <textarea id="noteInput" placeholder="记录准备事项"></textarea>
+          </label>
+          <button class="primary-button wide-field" type="submit">保存投递</button>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop hidden" id="aiModal">
+      <section class="modal ai-modal">
+        <button class="icon-button" id="closeAi" aria-label="关闭">×</button>
+        <p class="eyebrow">Resume & JD Match</p>
+        <h2>AI 简历匹配</h2>
+        <div class="ai-status" id="aiStatus">正在检测 AI 状态...</div>
+        <label class="wide-field">
+          选择已有岗位
+          <select id="aiJobSelect">
+            <option value="">手动粘贴 JD</option>
+          </select>
+        </label>
+        <div class="ai-inputs">
+          <label>
+            简历内容
+            <textarea id="resumeText" placeholder="粘贴你的简历项目经历"></textarea>
+          </label>
+          <label>
+            岗位 JD
+            <textarea id="jdText" placeholder="粘贴岗位要求"></textarea>
+          </label>
+        </div>
+        <button id="analyzeButton" class="primary-button">生成匹配建议</button>
+        <button id="copyAiButton" class="ghost-button hidden" type="button">复制结果</button>
+        <div class="ai-result" id="aiResult">
+          <div class="match-score">86<span>分</span></div>
+          <h3>关键词命中</h3>
+          <p>React、TypeScript、数据可视化、项目管理、用户体验</p>
+          <h3>简历优势</h3>
+          <p>项目经历比较完整，能体现页面搭建、状态管理和业务理解能力。</p>
+          <h3>修改建议</h3>
+          <p>建议补充看板状态流转、筛选逻辑，以及 AI 匹配模块的实现思路。</p>
+          <h3>可能被问到</h3>
+          <p>你是如何设计投递状态流转的？AI 匹配结果如何展示才可信？</p>
+        </div>
+      </section>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

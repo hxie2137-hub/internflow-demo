@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "company": "字节跳动",
+    "title": "前端开发实习生",
+    "city": "上海",
+    "status": "笔试",
+    "deadline": "06-12",
+    "source": "官网",
+    "score": 91,
+    "description": "参与业务后台页面开发，负责组件封装、数据展示和交互优化。",
+    "note": "重点准备 React、工程化、项目亮点表达。"
+  },
+  {
+    "id": 2,
+    "company": "腾讯",
+    "title": "产品运营实习生",
+    "city": "深圳",
+    "status": "面试",
+    "deadline": "06-15",
+    "source": "内推",
+    "score": 84,
+    "description": "负责用户调研、活动数据分析和产品功能跟进。",
+    "note": "一面重点讲清楚校园项目里的用户增长思路。"
+  },
+  {
+    "id": 3,
+    "company": "美团",
+    "title": "后端开发实习生",
+    "city": "北京",
+    "status": "已投递",
+    "deadline": "06-18",
+    "source": "Boss 直聘",
+    "score": 78,
+    "description": "参与服务端接口开发，关注系统稳定性、接口性能和业务数据流转。",
+    "note": "简历里需要补充接口设计和数据库相关内容。"
+  },
+  {
+    "id": 4,
+    "company": "小红书",
+    "title": "前端工程实习生",
+    "city": "上海",
+    "status": "待投递",
+    "deadline": "06-20",
+    "source": "官网",
+    "score": 88,
+    "description": "负责创作者工具相关页面，要求熟悉前端基础和组件化开发。",
+    "note": "投递前把 InternFlow 项目截图加进作品集。"
+  },
+  {
+    "id": 5,
+    "company": "阿里巴巴",
+    "title": "数据产品实习生",
+    "city": "杭州",
+    "status": "Offer",
+    "deadline": "06-10",
+    "source": "内推",
+    "score": 89,
+    "description": "参与数据产品需求梳理、指标设计和数据看板优化。",
+    "note": "准备 Offer 沟通，确认实习时间和转正机会。"
+  }
+]
